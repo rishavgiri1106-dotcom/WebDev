@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Box</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+    }
+
+    #colorBox {
+      width: 400px;
+      height: 400px;
+      background-color: #e5e7eb; /* default color */
+      border: 2px solid #111827;
+      transition: background-color 0.2s ease;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="colorBox"></div>
+
+  <div class="controls">
+    <button type="button" id="redBtn">Red</button>
+    <button type="button" id="blueBtn">Blue</button>
+    <button type="button" id="defaultBtn">Default</button>
+  </div>
+
+  <script>
+    const box = document.getElementById("colorBox");
+    const defaultColor = getComputedStyle(box).backgroundColor;
+
+    document.getElementById("redBtn").addEventListener("click", () => {
+      box.style.backgroundColor = "red";
+    });
+
+    document.getElementById("blueBtn").addEventListener("click", () => {
+      box.style.backgroundColor = "blue";
+    });
+
+    document.getElementById("defaultBtn").addEventListener("click", () => {
+      box.style.backgroundColor = defaultColor;
+    });
+  </script>
+</body>
+</html>

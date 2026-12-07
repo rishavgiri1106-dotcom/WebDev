@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodMate Connect | Bestie Challenge</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6efff, #fff4f0, #fff8d9);
+      color: #302548;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #7546c8;
+    }
+
+    .points {
+      background: white;
+      border-radius: 25px;
+      padding: 12px 18px;
+      box-shadow: 0 5px 20px #4b267b12;
+      font-weight: bold;
+    }
+
+    main {
+      width: min(850px, 92%);
+      margin: 35px auto 60px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 25px;
+      background: #eadfff;
+      color: #7040b8;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.12;
+      margin-bottom: 15px;
+    }
+
+    h1 span {
+      color: #8958d6;
+    }
+
+    .intro {
+      color: #71677e;
+      line-height: 1.7;
+      max-width: 570px;
+      margin: 0 auto 30px;
+    }
+
+    .game {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ffffff;
+      border-radius: 28px;
+      padding: clamp(20px, 5vw, 38px);
+      box-shadow: 0 18px 55px #59368c17;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 27px;
+    }
+
+    .category {
+      border: 1px solid #e7ddf4;
+      background: white;
+      color: #675779;
+      border-radius: 22px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .category:hover,
+    .category.active {
+      background: #8050ca;
+      color: white;
+      border-color: #8050ca;
+    }
+
+    .challenge-card {
+      background: linear-gradient(135deg, #f1e8ff, #fff0f5);
+      border-radius: 22px;
+      padding: 30px 20px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emoji {
+      font-size: 57px;
+      margin-bottom: 16px;
+    }
+
+    .challenge-label {
+      color: #8b69b6;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 4vw, 29px);
+      line-height: 1.4;
+      max-width: 540px;
+    }
+
+    .description {
+      color: #776b87;
+      font-size: 14px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .timer {
+      color: #7546c8;
+      font-weight: bold;
+      font-size: 22px;
+      margin-top: 18px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .primary {
+      background: #8050ca;
+      color: white;
+      box-shadow: 0 7px 16px #8050ca30;
+    }
+
+    .secondary {
+      background: #f0e8fb;
+      color: #7045ac;
+    }
+
+    .success {
+      background: #dff8e8;
+      color: #206b43;
+    }
+
+    .status {
+      min-height: 27px;
+      margin-top: 17px;
+      color: #675779;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid #f0e8f8;
+      border-radius: 17px;
+      padding: 17px 8px;
+    }
+
+    .stat strong {
+      display: block;
+      color: #8050ca;
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .stat small {
+      color: #796e86;
+      font-size: 12px;
+    }
+
+    .note {
+      color: #81758e;
+      font-size: 12px;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #887b97;
+      font-size: 13px;
+    }
+
+    @media (max-width: 500px) {
+      nav {
+        padding: 18px 5%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .points {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      main {
+        margin-top: 20px;
+      }
+
+      .stats {
+        gap: 7px;
+      }
+
+      .stat small {
+        font-size: 10px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">💜 MoodMate</div>
+    <div class="points">🪙 <span id="coinBalance">0</span> coins</div>
+  </nav>
+
+  <main>
+    <div class="tag">✨ MOODMATE CONNECT</div>
+
+    <h1>Less scrolling.<br><span>More laughing.</span></h1>
+
+    <p class="intro">
+      Your next best-friend memory is just one challenge away.
+      Pick a challenge, grab your bestie, and make today a little more fun!
+    </p>
+
+    <section class="game">
+      <div class="categories" aria-label="Challenge categories">
+        <button class="category active" data-category="All">🎲 All</button>
+        <button class="category" data-category="Funny">😂 Funny</button>
+        <button class="category" data-category="Friendship">💜 Friendship</button>
+        <button class="category" data-category="Creative">🎨 Creative</button>
+        <button class="category" data-category="Quick">⚡ Quick</button>
+      </div>
+
+      <div class="challenge-card" aria-live="polite">
+        <div class="emoji" id="challengeEmoji">🎁</div>
+        <div class="challenge-label" id="challengeCategory">
+          YOUR NEXT CHALLENGE
+        </div>
+        <h2 id="challengeText">
+          Ready to make your bestie laugh?
+        </h2>
+        <p class="description" id="challengeDescription">
+          Press the button below to reveal your first challenge.
+        </p>
+        <div class="timer" id="timer" hidden>00:30</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="newChallenge">
+          🎲 Get a Challenge
+        </button>
+        <button class="btn secondary" id="startTimer" disabled>
+          ⏱️ Start 30s
+        </button>
+        <button class="btn success" id="completeChallenge" disabled>
+          ✓ Challenge Complete
+        </button>
+        <button class="btn secondary" id="shareChallenge" disabled>
+          💌 Copy Challenge
+        </button>
+      </div>
+
+      <p class="status" id="status" role="status">
+        Good vibes start here. Choose your first challenge!
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="completedCount">0</strong>
+          <small>Challenges completed</small>
+        </div>
+        <div class="stat">
+          <strong id="coinStat">0</strong>
+          <small>Coins earned</small>
+        </div>
+        <div class="stat">
+          <strong id="sessionCount">0</strong>
+          <small>Today's challenges</small>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">
+      💡 Remember: the goal is to have fun together, not to be perfect.
+      Skip any challenge that either person doesn't enjoy.
+    </p>
+  </main>
+
+  <footer>Made with 💜 to turn little moments into happy memories.</footer>
+
+  <script>
+    const challenges = [
+      {
+        category: "Funny",
+        emoji: "😂",
+        text: "Make each other laugh without saying a single word!",
+        description: "You can use funny faces and silly dance moves."
+      },
+      {
+        category: "Funny",
+        emoji: "🎭",
+        text: "Imitate a famous person and let your friend guess who it is.",
+        description: "You have 30 seconds. Make your performance dramatic!"
+      },
+      {
+        category: "Funny",
+        emoji: "🐸",
+        text: "Talk like a cartoon character for the next 30 seconds.",
+        description: "The sillier your voice, the better."
+      },
+      {
+        category: "Friendship",
+        emoji: "💜",
+        text: "Tell your friend one thing you genuinely appreciate about them.",
+        description: "A small, honest compliment can mean a lot."
+      },
+      {
+        category: "Friendship",
+        emoji: "📸",
+        text: "Recall your funniest memory together.",
+        description: "Take turns sharing your version of the story."
+      },
+      {
+        category: "Friendship",
+        emoji: "🌟",
+        text: "Name one thing your friend is really good at.",
+        description: "Celebrate each other's strengths."
+      },
+      {
+        category: "Creative",
+        emoji: "🎨",
+        text: "Draw a cat with your eyes closed in 30 seconds.",
+        description: "Reveal your masterpieces when the timer ends."
+      },
+      {
+        category: "Creative",
+        emoji: "🚀",
+        text: "Invent a ridiculous new product together.",
+        description: "Give it a name and explain why the world needs it."
+      },
+      {
+        category: "Creative",
+        emoji: "🎵",
+        text: "Make up a two-line song about your friendship.",
+        description: "Bonus fun if you invent a silly tune."
+      },
+      {
+        category: "Quick",
+        emoji: "⚡",
+        text: "Name five things that make you both happy.",
+        description: "Try to finish before the 30-second timer ends."
+      },
+      {
+        category: "Quick",
+        emoji: "🕺",
+        text: "Do your silliest dance for 10 seconds.",
+        description: "No judging. Laugh together and have fun."
+      },
+      {
+        category: "Quick",
+        emoji: "🌈",
+        text: "Find three things around you that share the same color.",
+        description: "Pick any color and race to spot the objects."
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    let selectedCategory = "All";
+    let currentChallenge = null;
+    let completed = false;
+    let timerInterval = null;
+    let secondsLeft = 30;
+    let todayCount = 0;
+
+    // Restore saved progress from this browser.
+    let saved = {};
+    try {
+      saved = JSON.parse(
+        localStorage.getItem("moodmateConnect") || "{}"
+      );
+    } catch (error) {
+      saved = {};
+    }
+
+    let coins = Number(saved.coins) || 0;
+    let totalCompleted = Number(saved.completed) || 0;
+    let lastChallengeId = null;
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("moodmateConnect", JSON.stringify({
+          coins: coins,
+          completed: totalCompleted
+        }));
+      } catch (error) {
+        console.log("Progress could not be saved in this browser.");
+      }
+    }
+
+    function updateStats() {
+      $("coinBalance").textContent = coins;
+      $("coinStat").textContent = coins;
+      $("completedCount").textContent = totalCompleted;
+      $("sessionCount").textContent = todayCount;
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      $("timer").hidden = true;
+      $("startTimer").disabled = !currentChallenge || completed;
+    }
+
+    function showChallenge() {
+      stopTimer();
+      secondsLeft = 30;
+      completed = false;
+
+      const available = challenges.filter((challenge) =>
+        selectedCategory === "All" ||
+        challenge.category === selectedCategory
+      );
+
+      // Avoid repeating the previous challenge when possible.
+      let choices = available.filter(
+        (challenge) => challenge.text !== lastChallengeId
+      );
+
+      if (choices.length === 0) {
+        choices = available;
+      }
+
+      currentChallenge =
+        choices[Math.floor(Math.random() * choices.length)];
+
+      lastChallengeId = currentChallenge.text;
+
+      $("challengeEmoji").textContent = currentChallenge.emoji;
+      $("challengeCategory").textContent =
+        currentChallenge.category + " CHALLENGE";
+      $("challengeText").textContent = currentChallenge.text;
+      $("challengeDescription").textContent =
+        currentChallenge.description;
+      $("status").textContent =
+        "Challenge ready! Grab your bestie and give it a go.";
+
+      $("newChallenge").textContent = "🎲 Another Challenge";
+      $("startTimer").disabled = false;
+      $("completeChallenge").disabled = false;
+      $("shareChallenge").disabled = false;
+    }
+
+    function startTimer() {
+      if (!currentChallenge || completed || timerInterval !== null) {
+        return;
+      }
+
+      secondsLeft = 30;
+      $("timer").hidden = false;
+      $("timer").textContent = "00:30";
+      $("startTimer").disabled = true;
+      $("status").textContent = "Go, go, go! Have fun together! 🎉";
+
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        $("timer").textContent = "00:" +
+          String(secondsLeft).padStart(2, "0");
+
+        if (secondsLeft <= 0) {
+          stopTimer();
+          $("status").textContent =
+            "Time's up! Did you complete your challenge? 🎉";
+          $("timer").textContent = "Time's up!";
+          $("timer").hidden = false;
+        }
+      }, 1000);
+    }
+
+    function completeChallenge() {
+      if (!currentChallenge || completed) return;
+
+      completed = true;
+      stopTimer();
+
+      coins += 10;
+      totalCompleted++;
+      todayCount++;
+
+      saveProgress();
+      updateStats();
+
+      $("completeChallenge").disabled = true;
+      $("startTimer").disabled = true;
+      $("status").textContent =
+        "Amazing! 🎉 You earned 10 Mood Coins. Keep spreading joy!";
+      $("challengeEmoji").textContent = "🥳";
+    }
+
+    async function copyChallenge() {
+      if (!currentChallenge) return;
+
+      const text =
+        "💜 MoodMate Bestie Challenge 💜\n" +
+        currentChallenge.text + "\n" +
+        currentChallenge.description;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        $("status").textContent =
+          "Challenge copied! Send it to your bestie 💌";
+      } catch (error) {
+        // Fallback for browsers that block clipboard access.
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand("copy");
+          $("status").textContent =
+            "Challenge copied! Send it to your bestie 💌";
+        } catch (copyError) {
+          $("status").textContent =
+            "Copy isn't available here. Select and copy the challenge text.";
+        }
+
+        textarea.remove();
+      }
+    }
+
+    $("newChallenge").addEventListener("click", showChallenge);
+    $("startTimer").addEventListener("click", startTimer);
+    $("completeChallenge").addEventListener(
+      "click", completeChallenge
+    );
+    $("shareChallenge").addEventListener("click", copyChallenge);
+
+    document.querySelectorAll(".category").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        document.querySelectorAll(".category").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        showChallenge();
+      });
+    });
+
+    updateStats();
+  </script>
+</body>
+</html>
